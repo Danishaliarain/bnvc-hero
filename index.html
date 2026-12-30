@@ -121,6 +121,21 @@ body.on-land .logo svg,body.on-land .ico svg,body.on-land .srch svg{stroke:#F7F3
 body.on-land .ico{background:rgba(92,17,11,.35)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--secondary);outline-offset:4px}
 </style>
+<script>
+window.bnvcUrl = function(page) {
+  var files = {home:'index.html',team:'team.html',module:'module.html'};
+  var previews = {home:'preview.html',team:'team-preview.html',module:'module-preview.html'};
+  return location.hostname === 'htmlpreview.github.io'
+    ? 'https://htmlpreview.github.io/?https://github.com/Danishaliarain/bnvc-hero/blob/main/' + previews[page]
+    : files[page];
+};
+document.addEventListener('click', function(e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  var page = {'index.html':'home','team.html':'team','module.html':'module'}[a.getAttribute('href')];
+  if (page) { e.preventDefault(); location.href = window.bnvcUrl(page); }
+});
+</script>
 </head>
 <body>
 <main class="hero" id="hero">
@@ -213,15 +228,15 @@ lis.forEach((l, i) => {
   l.addEventListener('pointerenter', () => pick(i));
   l.addEventListener('click', () => {
     pick(i);
-    if (i === 1 || i === 3) { location.href = 'file:///C:/Users/uzair/Documents/Codex/2026-12-31/gemini-remove/outputs/print-gallery.html'; return; }
-    if (i === 2) { location.href = 'file:///C:/Users/uzair/Documents/Codex/2026-12-30/change-the-colours-of-this-acc/outputs/BNVC-archive.html'; return; }
+    if (i === 1 || i === 3) { location.href = window.bnvcUrl('team'); return; }
+    if (i === 2) { location.href = window.bnvcUrl('module'); return; }
     go(2);
   });
 });
 document.getElementById('explore').addEventListener('click', e => {
   e.preventDefault();
-  if (site === 1 || site === 3) location.href = 'file:///C:/Users/uzair/Documents/Codex/2026-12-31/gemini-remove/outputs/print-gallery.html';
-  else if (site === 2) location.href = 'file:///C:/Users/uzair/Documents/Codex/2026-12-30/change-the-colours-of-this-acc/outputs/BNVC-archive.html';
+  if (site === 1 || site === 3) location.href = window.bnvcUrl('team');
+  else if (site === 2) location.href = window.bnvcUrl('module');
   else go(2);
 });
 $('home').addEventListener('click', e => { e.preventDefault(); go(0); });
