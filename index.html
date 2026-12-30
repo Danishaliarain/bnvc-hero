@@ -188,6 +188,7 @@ const SITES = [
 const THARSIS = {u: .15, v: .41};
 
 const $ = id => document.getElementById(id);
+document.getElementById('quickExplore').addEventListener('click', () => go(1));
 const hero = $('hero'), gl = $('gl');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -464,5 +465,11 @@ function render(now) {
 }
 requestAnimationFrame(render);
 </script>
+<style>
+#bnvcQuickNav{position:fixed;top:18px;right:20px;z-index:10000;display:flex;gap:8px;align-items:center;font:600 13px Montserrat,Arial,sans-serif}
+#bnvcQuickNav a,#bnvcQuickNav button{border:1px solid #802515;border-radius:30px;padding:9px 15px;background:#f7f3ea;color:#681b10;text-decoration:none;cursor:pointer;font:inherit}
+@media(max-width:520px){#bnvcQuickNav{top:55px;right:10px;gap:5px}#bnvcQuickNav a,#bnvcQuickNav button{padding:7px 10px}}
+</style>
+<nav id="bnvcQuickNav" aria-label="Website sections"><button id="quickExplore" type="button">Explore</button><a href="team.html">Team</a><a href="module.html">Module</a></nav>
 </body>
 </html>
